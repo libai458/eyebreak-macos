@@ -236,7 +236,7 @@ private struct BreakOverlayView: View {
                         Button {
                             engine.skipBreak(source: "mac")
                         } label: {
-                            Text("跳过")
+                            Text(engine.settings.skipBehavior == .resetCycle ? "跳过本轮" : "\(DateKeyHelper.formatDuration(engine.settings.repeatRemindSeconds))后再提醒")
                                 .font(.system(size: 15, weight: .medium))
                                 .foregroundStyle(.white.opacity(0.92))
                                 .padding(.horizontal, 26)
@@ -262,7 +262,7 @@ private struct BreakOverlayView: View {
                 }
 
                 if engine.settings.allowSkip {
-                    Text("按 Esc 跳过 · 已同步至 \(engine.connectedClientsCount) 台手机端")
+                    Text("按 Esc \(engine.settings.skipBehavior == .resetCycle ? "跳过本轮" : "稍后再提醒") · 已同步至 \(engine.connectedClientsCount) 台手机端")
                         .font(.caption)
                         .foregroundStyle(.white.opacity(0.45))
                         .padding(.bottom, 28)

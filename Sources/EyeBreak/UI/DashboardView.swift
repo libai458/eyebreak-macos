@@ -279,16 +279,29 @@ private struct RulesTabView: View {
 
                 Divider()
 
-                sliderRow(
-                    title: "跳过后的重复提醒间隔",
-                    valueLabel: DateKeyHelper.formatDuration(engine.settings.repeatRemindSeconds),
-                    value: Binding(
-                        get: { Double(engine.settings.repeatRemindSeconds) },
-                        set: { engine.settings.repeatRemindSeconds = Int($0) }
-                    ),
-                    range: 15...600,
-                    step: 15
-                )
+                HStack {
+                    Text("跳过行为")
+                    Spacer()
+                    Picker("", selection: $engine.settings.skipBehavior) {
+                        ForEach(SkipBehavior.allCases) { behavior in
+                            Text(behavior.label).tag(behavior)
+                        }
+                    }
+                    .frame(width: 220)
+                }
+
+                if engine.settings.skipBehavior == .repeatRemind {
+                    sliderRow(
+                        title: "跳过后的重复提醒间隔",
+                        valueLabel: DateKeyHelper.formatDuration(engine.settings.repeatRemindSeconds),
+                        value: Binding(
+                            get: { Double(engine.settings.repeatRemindSeconds) },
+                            set: { engine.settings.repeatRemindSeconds = Int($0) }
+                        ),
+                        range: 15...600,
+                        step: 15
+                    )
+                }
 
                 Divider()
 

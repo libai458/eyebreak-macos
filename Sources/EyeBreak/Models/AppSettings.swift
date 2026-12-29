@@ -48,10 +48,25 @@ enum BarkLevel: String, Codable, CaseIterable, Identifiable {
     }
 }
 
+enum SkipBehavior: String, Codable, CaseIterable, Identifiable {
+    case resetCycle
+    case repeatRemind
+
+    var id: String { rawValue }
+
+    var label: String {
+        switch self {
+        case .resetCycle: return "跳过本轮（重置并重新计时）"
+        case .repeatRemind: return "稍后再次提醒"
+        }
+    }
+}
+
 struct AppSettings: Codable, Equatable {
     // 休息规则
     var fatigueThresholdMinutes: Int = 25
     var breakDurationSeconds: Int = 180
+    var skipBehavior: SkipBehavior = .resetCycle
     var repeatRemindSeconds: Int = 60
     var idleThresholdSeconds: Int = 30
     var recoveryMultiplier: Double = 2.0
@@ -101,6 +116,7 @@ struct AppSettings: Codable, Equatable {
         let d = AppSettings()
         fatigueThresholdMinutes = try c.decodeIfPresent(Int.self, forKey: .fatigueThresholdMinutes) ?? d.fatigueThresholdMinutes
         breakDurationSeconds = try c.decodeIfPresent(Int.self, forKey: .breakDurationSeconds) ?? d.breakDurationSeconds
+        skipBehavior = try c.decodeIfPresent(SkipBehavior.self, forKey: .skipBehavior) ?? d.skipBehavior
         repeatRemindSeconds = try c.decodeIfPresent(Int.self, forKey: .repeatRemindSeconds) ?? d.repeatRemindSeconds
         idleThresholdSeconds = try c.decodeIfPresent(Int.self, forKey: .idleThresholdSeconds) ?? d.idleThresholdSeconds
         recoveryMultiplier = try c.decodeIfPresent(Double.self, forKey: .recoveryMultiplier) ?? d.recoveryMultiplier

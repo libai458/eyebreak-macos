@@ -114,7 +114,7 @@ struct MenuBarPopoverView: View {
             HStack(spacing: 8) {
                 if engine.phase == .breaking {
                     if engine.settings.allowSkip {
-                        Button("跳过") { engine.skipBreak(source: "mac") }
+                        Button(engine.settings.skipBehavior == .resetCycle ? "跳过本轮" : "稍后提醒") { engine.skipBreak(source: "mac") }
                             .buttonStyle(.borderedProminent)
                             .tint(.red)
                     }

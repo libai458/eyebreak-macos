@@ -160,6 +160,12 @@ final class FatigueEngine: ObservableObject {
         if isPreview {
             phase = .working
             snoozeRemainingSeconds = 0
+        } else if settings.skipBehavior == .resetCycle {
+            // Skip this round completely and restart the work cycle timer from zero.
+            fatigueSeconds = 0
+            snoozeRemainingSeconds = 0
+            wasRecoveringFromHighFatigue = false
+            phase = .working
         } else {
             // Schedule repeat reminder after repeatRemindSeconds
             phase = .snoozed
