@@ -47,6 +47,7 @@ final class BreakOverlayController {
         }, completionHandler: {
             for win in closing {
                 win.orderOut(nil)
+                win.contentView = nil
                 win.close()
             }
         })
@@ -55,6 +56,7 @@ final class BreakOverlayController {
     private func rebuildWindows() {
         for win in windows {
             win.orderOut(nil)
+            win.contentView = nil
             win.close()
         }
         windows.removeAll()
@@ -71,6 +73,7 @@ final class BreakOverlayController {
                 screen: screen
             )
             win.setFrame(screen.frame, display: true)
+            win.isReleasedWhenClosed = false
             win.level = .screenSaver
             win.isOpaque = false
             win.backgroundColor = .clear
